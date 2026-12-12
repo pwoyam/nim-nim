@@ -298,7 +298,7 @@ export class GameRoom extends DurableObject {
         const r = ["😂", "💀", "🔥", "❤️"][Math.floor(Math.random() * 4)];
         userWs.send(JSON.stringify({ type: "partner_reaction", emoji: r }));
       }, 2500 + Math.random() * 3000);
-    }, 700 + Math.random() * 900);
+    }, 100 + Math.random() * 150);
   }
 
   async webSocketMessage(ws, message) {

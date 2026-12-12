@@ -82,7 +82,7 @@ function DrawingToolbar({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="mt-4 flex flex-wrap items-center justify-center gap-2 bg-paper border-2 border-ink rounded-2xl px-3 py-2 shadow-offset max-w-md md:max-w-2xl"
+      className="mt-3 flex flex-wrap items-center justify-center gap-2 bg-paper border-2 border-ink rounded-2xl px-3 py-2 shadow-offset max-w-md md:max-w-xl"
     >
       <div className="flex items-center gap-1.5">
         {COLORS.map((c) => {
@@ -526,7 +526,7 @@ export default function GameScreen({
         </AnimatePresence>
       </div>
 
-      <div className="w-full max-w-md md:max-w-2xl flex justify-between items-center mb-4">
+      <div className="w-full max-w-md md:max-w-xl flex justify-between items-center mb-3">
         <div className="bg-ink text-paper px-4 py-2 rounded-xl font-bold shadow-offset-sm">
           {isRevealed
             ? "Reveal!"
@@ -548,7 +548,7 @@ export default function GameScreen({
       </div>
 
       {!showEndCard && prompt && (
-        <div className="text-center mb-3">
+        <div className="text-center mb-2">
           <p className="text-xs text-ink/50 uppercase tracking-widest">
             {isRevealed ? "Prompt was" : "Draw this"}
           </p>
@@ -592,7 +592,7 @@ export default function GameScreen({
 
       {/* موبایل + در حال بازی: فقط canvas خودت، تمام‌صفحه */}
       {!showEndCard && !isRevealed && isMobile && (
-        <div className="w-full max-w-md aspect-[4/5] bg-paper border-4 border-ink shadow-offset-lg rounded-[2rem] overflow-hidden relative">
+        <div className="w-full max-w-md md:max-w-xl aspect-[4/5] md:aspect-[8/5] bg-paper border-4 border-ink shadow-offset-lg rounded-[2rem] overflow-hidden relative">
           <DrawingCanvas
             ref={canvasRef}
             disabled={gameState !== "playing" || doneLocally}
@@ -612,7 +612,7 @@ export default function GameScreen({
       {!showEndCard && (isRevealed || !isMobile) && (
         <motion.div
           layout
-          className="w-full max-w-md md:max-w-2xl aspect-[8/5] bg-paper border-4 border-ink shadow-offset-lg rounded-[2rem] overflow-hidden flex flex-row relative"
+          className="w-full max-w-md md:max-w-xl aspect-[8/5] bg-paper border-4 border-ink shadow-offset-lg rounded-[2rem] overflow-hidden flex flex-row relative"
         >
           {/* شِق دفترچه: هاله‌ی محو + خط نازک مرکزی */}
           <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[6px] bg-gradient-to-r from-transparent via-ink/10 to-transparent z-10 pointer-events-none" />
@@ -749,7 +749,7 @@ export default function GameScreen({
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center gap-4 mt-6"
+          className="flex flex-col items-center gap-3 mt-4"
         >
           {!opponentLeft && (
             <>
