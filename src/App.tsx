@@ -6,7 +6,7 @@ import { useMatchmaking } from "./hooks/useMatchmaking";
 import { AlertCircle } from "lucide-react";
 
 function App() {
-  const { status, roomId, country, duration, startMatchmaking, cancelMatchmaking } =
+  const { status, roomId, country, duration, isBotMatch, startMatchmaking, cancelMatchmaking } =
     useMatchmaking();
 
   return (
@@ -36,6 +36,7 @@ function App() {
           roomId={roomId}
           myCountry={country}
           duration={duration}
+          isBotMatch={isBotMatch}
           onNext={() => {
             cancelMatchmaking();
             startMatchmaking(country, duration);

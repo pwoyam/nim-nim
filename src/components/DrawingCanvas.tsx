@@ -51,6 +51,24 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(function DrawingCan
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }, []);
 
+  // جلوگیری از scroll صفحه هنگام کشیدن روی canvas (مخصوص موبایل)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const preventScroll = (e: TouchEvent) => {
+      if (!disabled) e.preventDefault();
+    };
+
+    canvas.addEventListener("touchstart", preventScroll, { passive: false });
+    canvas.addEventListener("touchmove", preventScroll, { passive: false });
+
+    return () => {
+      canvas.removeEventListener("touchstart", preventScroll);
+      canvas.removeEventListener("touchmove", preventScroll);
+    };
+  }, [disabled]);
+
   const getCoordinates = (e: React.PointerEvent) => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
@@ -99,8 +117,9 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(function DrawingCan
       onPointerMove={draw}
       onPointerUp={stopDrawing}
       onPointerCancel={stopDrawing}
+      onContextMenu={(e) => e.preventDefault()}
       className="w-full h-full touch-none cursor-crosshair rounded-xl"
-      style={{ opacity: disabled ? 0.95 : 1 }}
+      style={{ opacity: disabled ? 0.95 : 1, touchAction: "none", WebkitUserSelect: "none", userSelect: "none" }}
     />
   );
 });

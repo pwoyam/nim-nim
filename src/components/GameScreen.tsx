@@ -167,11 +167,13 @@ export default function GameScreen({
   roomId,
   myCountry,
   duration,
+  isBotMatch,
   onNext,
 }: {
   roomId: string;
   myCountry: string;
   duration: number;
+  isBotMatch: boolean;
   onNext: () => void;
 }) {
   const [role, setRole] = useState<string>("");
@@ -228,7 +230,7 @@ export default function GameScreen({
   useEffect(() => {
     const wsBase = import.meta.env.VITE_WS_URL || "ws://localhost:8787";
     const socket = new WebSocket(
-      `${wsBase}/ws/room/${roomId}?country=${encodeURIComponent(myCountry)}&duration=${duration}`
+      `${wsBase}/ws/room/${roomId}?country=${encodeURIComponent(myCountry)}&duration=${duration}${isBotMatch ? "&bot=1" : ""}`
     );
     socketRef.current = socket;
 
@@ -283,7 +285,7 @@ export default function GameScreen({
       socket.close();
       socketRef.current = null;
     };
-  }, [roomId, myCountry, duration, spawnEmoji]);
+  }, [roomId, myCountry, duration, isBotMatch, spawnEmoji]);
 
   const handleDrawingEnd = useCallback((image: string) => setMyDrawing(image), []);
 
@@ -535,11 +537,11 @@ export default function GameScreen({
                 : `⏱ ${timeLeft}s`}
         </div>
         <div className="font-bold text-ink/70 flex items-center gap-2 text-sm">
-          <span className={role === "A" ? "text-ink" : "text-ink/40"}>
+          <span title={countries.A === "BOT" ? "Practice partner" : undefined} className={role === "A" ? "text-ink" : "text-ink/40"}>
             {flagOf(countries.A)} A
           </span>
           <span className="text-ink/30">vs</span>
-          <span className={role === "B" ? "text-ink" : "text-ink/40"}>
+          <span title={countries.B === "BOT" ? "Practice partner" : undefined} className={role === "B" ? "text-ink" : "text-ink/40"}>
             {flagOf(countries.B)} B
           </span>
         </div>
@@ -600,7 +602,7 @@ export default function GameScreen({
             onDrawEnd={handleDrawingEnd}
           />
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-paper/90 backdrop-blur px-3 py-1.5 rounded-full border-2 border-ink/20 flex items-center gap-1.5 text-xs font-bold text-ink/60 pointer-events-none">
-            <span>{flagOf(partnerCountry)}</span>
+            <span title={partnerCountry === "BOT" ? "Practice partner" : undefined}>{flagOf(partnerCountry)}</span>
             <span>{doneLocally ? "Waiting for partner…" : "Partner is drawing…"}</span>
           </div>
         </div>
@@ -629,7 +631,7 @@ export default function GameScreen({
                     className="w-full h-full object-cover bg-aged"
                   />
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-paper/85 backdrop-blur px-2.5 py-0.5 rounded-full border border-ink/15">
-                    <span className="text-base">{flagOf(countries.A)}</span>
+                    <span className="text-base" title={countries.A === "BOT" ? "Practice partner" : undefined}>{flagOf(countries.A)}</span>
                     <span className="text-xs font-bold text-ink/60">A</span>
                   </div>
                 </>
@@ -672,7 +674,7 @@ export default function GameScreen({
                     className="w-full h-full object-cover bg-aged"
                   />
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-paper/85 backdrop-blur px-2.5 py-0.5 rounded-full border border-ink/15">
-                    <span className="text-base">{flagOf(countries.B)}</span>
+                    <span className="text-base" title={countries.B === "BOT" ? "Practice partner" : undefined}>{flagOf(countries.B)}</span>
                     <span className="text-xs font-bold text-ink/60">B</span>
                   </div>
                 </>

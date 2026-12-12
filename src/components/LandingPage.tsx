@@ -40,6 +40,7 @@ export const DURATIONS = [
 ] as const;
 
 export function flagOf(code: string | null | undefined): string {
+  if (code === "BOT") return "·";
   if (!code || !/^[A-Za-z]{2}$/.test(code)) return "🏳️";
   return String.fromCodePoint(
     ...code.toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)
