@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+worker/node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Env (حاوی URL اختصاصی، روی Pages به‌صورت env var ست می‌شود)
+.env
+.env.*
+!.env.example
+
+# Wrangler / Cloudflare
+.wrangler/
+worker/.wrangler/
+worker/.dev.vars
+.dev.vars
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.tsbuildinfo
