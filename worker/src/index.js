@@ -122,6 +122,10 @@ export default {
       const id = env.GAME_ROOM.idFromName(roomId);
       return env.GAME_ROOM.get(id).fetch(request);
     }
+    if (url.pathname === "/ws/presence") {
+      const id = env.PRESENCE.idFromName("global");
+      return env.PRESENCE.get(id).fetch(request);
+    }
     return new Response("Not Found", { status: 404 });
   },
 };
@@ -364,5 +368,47 @@ export class GameRoom extends DurableObject {
     this.sessions.delete(ws);
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
     if (this.sessions.size > 0 && !this.isBotRoom) this.broadcast({ type: "opponent_left" });
+  }
+}
+
+// ============ Presence (online count) ============
+export class Presence extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    // با Hibernation API، تعداد WebSocketها خودش حفظ می‌شود
+  }
+
+  async fetch(request) {
+    const pair = new WebSocketPair();
+    const [client, server] = Object.values(pair);
+    this.ctx.acceptWebSocket(server);
+
+    const count = this.ctx.getWebSockets().filter((w) => w.readyState === 1).length;
+    this.broadcast(count);
+
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  async webSocketClose(ws) {
+    const count = this.ctx
+      .getWebSockets()
+      .filter((w) => w !== ws && w.readyState === 1).length;
+    this.broadcast(count);
+  }
+
+  async webSocketError(ws) {
+    const count = this.ctx
+      .getWebSockets()
+      .filter((w) => w !== ws && w.readyState === 1).length;
+    this.broadcast(count);
+  }
+
+  broadcast(count) {
+    const msg = JSON.stringify({ type: "count", count });
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws.readyState === 1) {
+        try { ws.send(msg); } catch {}
+      }
+    }
   }
 }

@@ -3,15 +3,17 @@ import WaitingScreen from "./components/WaitingScreen";
 import GameScreen from "./components/GameScreen";
 import InstallPrompt from "./components/InstallPrompt";
 import { useMatchmaking } from "./hooks/useMatchmaking";
+import { usePresence } from "./hooks/usePresence";
 import { AlertCircle } from "lucide-react";
 
 function App() {
   const { status, roomId, country, duration, isBotMatch, startMatchmaking, cancelMatchmaking } =
     useMatchmaking();
+  const onlineCount = usePresence();
 
   return (
     <div className="w-full min-h-full bg-paper selection:bg-tomato selection:text-paper">
-      {status === "idle" && <LandingPage onStart={startMatchmaking} />}
+      {status === "idle" && <LandingPage onStart={startMatchmaking} onlineCount={onlineCount} />}
 
       {status === "waiting" && <WaitingScreen onCancel={cancelMatchmaking} />}
 

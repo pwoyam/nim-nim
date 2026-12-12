@@ -47,10 +47,33 @@ export function flagOf(code: string | null | undefined): string {
   );
 }
 
+function PresencePill({ count }: { count: number | null }) {
+  if (count === null) {
+    return (
+      <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/40 uppercase tracking-[0.15em]">
+        <span className="w-2 h-2 rounded-full bg-ink/20" />
+        connecting…
+      </div>
+    );
+  }
+  const label = count === 1 ? "you're first" : `${count} online`;
+  return (
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/60 uppercase tracking-[0.15em]">
+      <span className="relative flex h-2 w-2">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60" />
+        <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+      </span>
+      {label}
+    </div>
+  );
+}
+
 export default function LandingPage({
   onStart,
+  onlineCount,
 }: {
   onStart: (country: string, duration: number) => void;
+  onlineCount: number | null;
 }) {
   const [country, setCountry] = useState("US");
   const [duration, setDuration] = useState<number>(15);
@@ -62,6 +85,10 @@ export default function LandingPage({
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md text-center"
       >
+        <div className="mb-5 flex justify-center">
+          <PresencePill count={onlineCount} />
+        </div>
+
         <div className="mb-10">
           <h1 className="font-display text-6xl font-bold text-ink tracking-tight">
             nim &amp; nim
