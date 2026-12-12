@@ -429,15 +429,24 @@ export default function GameScreen({
   };
 
   const handleDone = () => {
-    const img = canvasRef.current?.getImage() ?? "";
-    setMyDrawing(img);
     setDoneLocally(true);
     submittedRef.current = true;
+
+    // 1) سیگنال سبک برای bot (بلافاصله دریافت می‌شود، حتی روی 3G)
     try {
-      socketRef.current?.send(JSON.stringify({ type: "submit_drawing", image: img }));
-    } catch (e) {
-      console.error("early submit failed", e);
-    }
+      socketRef.current?.send(JSON.stringify({ type: "done" }));
+    } catch {}
+
+    // 2) انکود و ارسال تصویر بعد از paint تا UI freeze نشود
+    setTimeout(() => {
+      const img = canvasRef.current?.getImage() ?? "";
+      setMyDrawing(img);
+      try {
+        socketRef.current?.send(JSON.stringify({ type: "submit_drawing", image: img }));
+      } catch (e) {
+        console.error("submit failed", e);
+      }
+    }, 0);
   };
 
   const downloadPNG = async () => {
@@ -625,7 +634,7 @@ export default function GameScreen({
                     key="left-image"
                     initial={{ x: -40, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                     src={leftImage}
                     alt="Player A drawing"
                     className="w-full h-full object-cover bg-aged"
@@ -668,7 +677,7 @@ export default function GameScreen({
                     key="right-image"
                     initial={{ x: 40, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                     src={rightImage}
                     alt="Player B drawing"
                     className="w-full h-full object-cover bg-aged"

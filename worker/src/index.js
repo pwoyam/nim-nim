@@ -280,8 +280,16 @@ export class GameRoom extends DurableObject {
       if (timeLeft <= 0) {
         clearInterval(this.timer); this.timer = null;
         this.gameState = "revealing";
-        userWs.send(JSON.stringify({ type: "reveal_phase" }));
-        this.revealBot(userWs);
+        if (userWs.readyState === 1) {
+          userWs.send(JSON.stringify({ type: "reveal_phase" }));
+          userWs.send(JSON.stringify({ type: "show_partner", image: botDataUrl(this.prompt) }));
+        }
+        this.botRevealed = true;
+        setTimeout(() => {
+          if (userWs.readyState !== 1) return;
+          const r = ["😂", "💀", "🔥", "❤️"][Math.floor(Math.random() * 4)];
+          userWs.send(JSON.stringify({ type: "partner_reaction", emoji: r }));
+        }, 2500 + Math.random() * 2000);
       }
     }, 1000);
   }
@@ -289,16 +297,13 @@ export class GameRoom extends DurableObject {
   revealBot(userWs) {
     if (this.botRevealed) return;
     this.botRevealed = true;
+    if (userWs.readyState !== 1) return;
+    userWs.send(JSON.stringify({ type: "show_partner", image: botDataUrl(this.prompt) }));
     setTimeout(() => {
       if (userWs.readyState !== 1) return;
-      userWs.send(JSON.stringify({ type: "show_partner", image: botDataUrl(this.prompt) }));
-      // bot reaction after a few seconds
-      setTimeout(() => {
-        if (userWs.readyState !== 1) return;
-        const r = ["😂", "💀", "🔥", "❤️"][Math.floor(Math.random() * 4)];
-        userWs.send(JSON.stringify({ type: "partner_reaction", emoji: r }));
-      }, 2500 + Math.random() * 3000);
-    }, 100 + Math.random() * 150);
+      const r = ["😂", "💀", "🔥", "❤️"][Math.floor(Math.random() * 4)];
+      userWs.send(JSON.stringify({ type: "partner_reaction", emoji: r }));
+    }, 2500 + Math.random() * 2000);
   }
 
   async webSocketMessage(ws, message) {
@@ -306,12 +311,33 @@ export class GameRoom extends DurableObject {
     const session = this.sessions.get(ws);
     if (!session) return;
 
+    if (data.type === "done") {
+      // fast path: انسانی بلافاصله bot را می‌بیند، صرف‌نظر از حجم PNG
+      if (this.isBotRoom && this.gameState === "playing") {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        this.gameState = "revealing";
+        if (ws.readyState === 1) {
+          ws.send(JSON.stringify({ type: "reveal_phase" }));
+          ws.send(JSON.stringify({ type: "show_partner", image: botDataUrl(this.prompt) }));
+        }
+        this.botRevealed = true;
+        setTimeout(() => {
+          if (ws.readyState !== 1) return;
+          const r = ["😂", "💀", "🔥", "❤️"][Math.floor(Math.random() * 4)];
+          ws.send(JSON.stringify({ type: "partner_reaction", emoji: r }));
+        }, 2500 + Math.random() * 2000);
+      }
+      return;
+    }
+
     if (data.type === "submit_drawing") {
       if (this.gameState !== "playing" && this.gameState !== "revealing") return;
       session.drawing = data.image;
       ws.serializeAttachment({ type: "game_room", ...session });
 
       if (this.isBotRoom) {
+        // اگر از طریق done قبلاً reveal شده، هیچ کاری لازم نیست
+        if (this.botRevealed) return;
         if (this.gameState === "playing") {
           if (this.timer) { clearInterval(this.timer); this.timer = null; }
           this.gameState = "revealing";
