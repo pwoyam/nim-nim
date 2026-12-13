@@ -6,19 +6,17 @@ export function useMatchmaking() {
   const [status, setStatus] = useState<Status>("idle");
   const [roomId, setRoomId] = useState<string | null>(null);
   const [country, setCountry] = useState<string | null>(null);
-  const [duration, setDuration] = useState<number>(15);
   const [isBotMatch, setIsBotMatch] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
 
-  const startMatchmaking = useCallback((countryCode: string, durationSec: number) => {
+  const startMatchmaking = useCallback((countryCode: string) => {
     setStatus("waiting");
     setCountry(countryCode);
-    setDuration(durationSec);
     setIsBotMatch(false);
 
     const wsBase = import.meta.env.VITE_WS_URL || "ws://localhost:8787";
     const ws = new WebSocket(
-      `${wsBase}/ws/match?country=${encodeURIComponent(countryCode)}&duration=${durationSec}`
+      `${wsBase}/ws/match?country=${encodeURIComponent(countryCode)}&duration=15`
     );
     wsRef.current = ws;
     let matched = false;
@@ -68,5 +66,5 @@ export function useMatchmaking() {
     setIsBotMatch(false);
   }, []);
 
-  return { status, roomId, country, duration, isBotMatch, startMatchmaking, cancelMatchmaking };
+  return { status, roomId, country, isBotMatch, startMatchmaking, cancelMatchmaking };
 }

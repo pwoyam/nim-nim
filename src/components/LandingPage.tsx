@@ -33,11 +33,6 @@ export const COUNTRIES = [
   { code: "KE", name: "Kenya" },
 ];
 
-export const DURATIONS = [
-  { value: 10, label: "15s", sub: "" },
-  { value: 20, label: "15s", sub: "" },
-  { value: 30, label: "15s", sub: "" },
-] as const;
 
 export function flagOf(code: string | null | undefined): string {
   if (code === "BOT") return "·";
@@ -72,11 +67,10 @@ export default function LandingPage({
   onStart,
   onlineCount,
 }: {
-  onStart: (country: string, duration: number) => void;
+  onStart: (country: string) => void;
   onlineCount: number | null;
 }) {
   const [country, setCountry] = useState("US");
-  const [duration, setDuration] = useState<number>(15);
 
   return (
     <div className="min-h-full flex flex-col items-center justify-center p-6">
@@ -125,7 +119,7 @@ export default function LandingPage({
         
 
         <button
-          onClick={() => onStart(country, duration)}
+          onClick={() => onStart(country)}
           className="w-full px-6 py-4 bg-tomato text-paper rounded-2xl font-bold text-xl border-2 border-ink shadow-offset hover:-translate-y-1 transition-transform"
         >
           Start Drawing

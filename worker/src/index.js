@@ -17,9 +17,9 @@ function sanitizeCountry(input) {
   const u = input.toUpperCase();
   return /^[A-Z]{2}$/.test(u) ? u : "US";
 }
-function sanitizeDuration(input) {
-  const n = parseInt(input, 10);
-  return ALLOWED_DURATIONS.has(n) ? n : 15;
+function sanitizeDuration(_input) {
+  // همه‌ی بازی‌ها ۱۵ ثانیه‌اند — برای سازگاری عقب‌رو با URL قدیمی، پارامتر نادیده گرفته می‌شود
+  return 15;
 }
 
 // ============ Bot SVG generator ============

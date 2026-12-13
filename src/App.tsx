@@ -7,7 +7,7 @@ import { usePresence } from "./hooks/usePresence";
 import { AlertCircle } from "lucide-react";
 
 function App() {
-  const { status, roomId, country, duration, isBotMatch, startMatchmaking, cancelMatchmaking } =
+  const { status, roomId, country, isBotMatch, startMatchmaking, cancelMatchmaking } =
     useMatchmaking();
   const onlineCount = usePresence();
 
@@ -37,11 +37,11 @@ function App() {
         <GameScreen
           roomId={roomId}
           myCountry={country}
-          duration={duration}
+          duration={15}
           isBotMatch={isBotMatch}
           onNext={() => {
             cancelMatchmaking();
-            startMatchmaking(country, duration);
+            startMatchmaking(country);
           }}
         />
       )}
