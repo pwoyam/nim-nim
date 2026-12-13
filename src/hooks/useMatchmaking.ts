@@ -66,5 +66,25 @@ export function useMatchmaking() {
     setIsBotMatch(false);
   }, []);
 
-  return { status, roomId, country, isBotMatch, startMatchmaking, cancelMatchmaking };
+  const createFriendRoom = useCallback((countryCode: string): string => {
+    const id = crypto.randomUUID();
+    setCountry(countryCode);
+    setRoomId(id);
+    setIsBotMatch(false);
+    setStatus("matched");
+    return id;
+  }, []);
+
+  const joinFriendRoom = useCallback((roomId: string, countryCode: string) => {
+    setCountry(countryCode);
+    setRoomId(roomId);
+    setIsBotMatch(false);
+    setStatus("matched");
+  }, []);
+
+  return {
+    status, roomId, country, isBotMatch,
+    startMatchmaking, cancelMatchmaking,
+    createFriendRoom, joinFriendRoom,
+  };
 }

@@ -169,12 +169,16 @@ export default function GameScreen({
   duration,
   isBotMatch,
   onNext,
-}: {
+  isFriendRoom,
+  onCancel,}: {
   roomId: string;
   myCountry: string;
   duration: number;
   isBotMatch: boolean;
+  isFriendRoom: boolean;
   onNext: () => void;
+  onCancel: () => void;
+
 }) {
   const [role, setRole] = useState<string>("");
   const [gameState, setGameState] = useState<GameState>("waiting");
@@ -189,6 +193,7 @@ export default function GameScreen({
   const [color, setColor] = useState<string>(COLORS[0].hex);
   const [isEraser, setIsEraser] = useState(false);
   const [doneLocally, setDoneLocally] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [penSize, setPenSize] = useState<number>(PEN_SIZES[0].value);
 
   const [isMobile, setIsMobile] = useState<boolean>(() => {
@@ -207,6 +212,20 @@ export default function GameScreen({
     mql.addEventListener("change", handler);
     return () => mql.removeEventListener("change", handler);
   }, []);
+
+  const shareUrl = `${window.location.origin}?room=${roomId}`;
+
+  const copyShareUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback: select input
+      const inp = document.querySelector<HTMLInputElement>('input[data-share-url]');
+      inp?.select();
+    }
+  };
 
   const spawnEmoji = useCallback((emoji: string) => {
     const id = nextEmojiIdRef.current++;
@@ -487,6 +506,68 @@ export default function GameScreen({
     return (
       <div className="min-h-full bg-paper flex items-center justify-center font-display text-xl text-ink/60">
         Connecting to room...
+      </div>
+    );
+  }
+
+  const isWaitingForFriend = isFriendRoom && gameState === "waiting" && !opponentLeft;
+
+  if (isWaitingForFriend) {
+    return (
+      <div className="min-h-full bg-paper flex flex-col items-center justify-center p-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md"
+        >
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/20 rounded-full text-[10px] font-bold text-ink/60 uppercase tracking-[0.15em] mb-4">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+              </span>
+              Room ready
+            </div>
+            <h1 className="font-display text-3xl font-bold text-ink mb-2">
+              Your room is ready
+            </h1>
+            <p className="text-ink/60 text-sm">Share this link with a friend</p>
+          </div>
+
+          <div className="bg-paper border-2 border-ink rounded-2xl p-3 shadow-offset">
+            <div className="flex gap-2">
+              <input
+                data-share-url
+                value={shareUrl}
+                readOnly
+                onFocus={(e) => e.currentTarget.select()}
+                className="flex-1 min-w-0 bg-aged border-2 border-ink/20 rounded-lg px-3 py-2 text-xs font-mono text-ink/80 focus:outline-none focus:border-ink/60"
+              />
+              <button
+                onClick={copyShareUrl}
+                className={`shrink-0 px-4 py-2 rounded-lg font-bold text-sm border-2 transition-all ${
+                  copied
+                    ? "bg-green-600 text-paper border-green-600"
+                    : "bg-ink text-paper border-ink hover:bg-ink/90"
+                }`}
+              >
+                {copied ? "Copied!" : "Copy"}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-2 text-ink/50 text-sm">
+            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            Waiting for them to join…
+          </div>
+
+          <button
+            onClick={onCancel}
+            className="mt-8 w-full px-4 py-3 text-ink/50 hover:text-ink transition-colors text-sm font-bold"
+          >
+            Cancel
+          </button>
+        </motion.div>
       </div>
     );
   }

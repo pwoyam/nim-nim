@@ -65,13 +65,85 @@ function PresencePill({ count }: { count: number | null }) {
 
 export default function LandingPage({
   onStart,
+  onCreateRoom,
+  onJoinRoom,
   onlineCount,
+  invitedRoomId,
 }: {
   onStart: (country: string) => void;
+  onCreateRoom: (country: string) => void;
+  onJoinRoom: (roomId: string, country: string) => void;
   onlineCount: number | null;
+  invitedRoomId: string | null;
 }) {
   const [country, setCountry] = useState("US");
 
+  // ── Invited guest flow ──
+  if (invitedRoomId) {
+    return (
+      <div className="min-h-full flex flex-col items-center justify-center p-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md text-center"
+        >
+          <div className="mb-10">
+            <h1 className="font-display text-5xl font-bold text-ink tracking-tight">
+              nim &amp; nim
+            </h1>
+            <p className="mt-3 text-tomato text-xs uppercase tracking-[0.25em] font-bold">
+              You're invited
+            </p>
+            <p className="mt-2 text-ink/60 text-sm">
+              A friend wants to draw with you
+            </p>
+          </div>
+
+          <div className="mb-6 text-left">
+            <label className="block text-xs uppercase tracking-widest text-ink/50 mb-2">
+              Your country
+            </label>
+            <div className="relative">
+              <select
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="w-full appearance-none bg-paper border-2 border-ink rounded-xl px-4 py-3 font-bold text-lg shadow-offset cursor-pointer pr-12"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {flagOf(c.code)} {c.name}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl text-ink/60">
+                ▾
+              </span>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onJoinRoom(invitedRoomId, country)}
+            className="w-full px-6 py-4 bg-tomato text-paper rounded-2xl font-bold text-xl border-2 border-ink shadow-offset hover:-translate-y-1 transition-transform"
+          >
+            Join Game
+          </button>
+
+          <button
+            onClick={() => {
+              const url = new URL(window.location.href);
+              url.searchParams.delete("room");
+              window.location.href = url.toString();
+            }}
+            className="mt-4 text-xs text-ink/40 hover:text-ink/60 underline"
+          >
+            or start a random game
+          </button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // ── Normal landing ──
   return (
     <div className="min-h-full flex flex-col items-center justify-center p-6">
       <motion.div
@@ -123,6 +195,14 @@ export default function LandingPage({
           className="w-full px-6 py-4 bg-tomato text-paper rounded-2xl font-bold text-xl border-2 border-ink shadow-offset hover:-translate-y-1 transition-transform"
         >
           Start Drawing
+        </button>
+
+        <button
+          onClick={() => onCreateRoom(country)}
+          className="mt-3 w-full px-6 py-3 bg-paper text-ink rounded-2xl font-bold text-lg border-2 border-ink shadow-offset-sm hover:-translate-y-0.5 transition-transform flex items-center justify-center gap-2"
+        >
+          <span>Play with a friend</span>
+          <span className="text-ink/40">→</span>
         </button>
 
         <p className="mt-6 text-xs text-ink/40">
