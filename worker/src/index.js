@@ -225,7 +225,7 @@ export class GameRoom extends DurableObject {
     this.ctx.acceptWebSocket(server);
 
     const id = crypto.randomUUID();
-    const role = "A";
+    const role = this.sessions.size === 0 ? "A" : "B";
     const sess = { id, role, drawing: null, country, duration };
     this.sessions.set(server, sess);
     server.serializeAttachment({ type: "game_room", ...sess });

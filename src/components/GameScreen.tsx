@@ -432,21 +432,19 @@ export default function GameScreen({
     setDoneLocally(true);
     submittedRef.current = true;
 
-    // 1) سیگنال سبک برای bot (بلافاصله دریافت می‌شود، حتی روی 3G)
+    // انکود همگام (سریع، ~۳۰ms) — کاربر نقاشی خودش را فوری می‌بیند
+    const img = canvasRef.current?.getImage() ?? "";
+    setMyDrawing(img);
+
+    // برای bot: بلافاصله UI reveal شود، بقیه در پس‌زمینه می‌رسد
+    if (isBotMatch) setGameState("revealing");
+
     try {
       socketRef.current?.send(JSON.stringify({ type: "done" }));
-    } catch {}
-
-    // 2) انکود و ارسال تصویر بعد از paint تا UI freeze نشود
-    setTimeout(() => {
-      const img = canvasRef.current?.getImage() ?? "";
-      setMyDrawing(img);
-      try {
-        socketRef.current?.send(JSON.stringify({ type: "submit_drawing", image: img }));
-      } catch (e) {
-        console.error("submit failed", e);
-      }
-    }, 0);
+      socketRef.current?.send(JSON.stringify({ type: "submit_drawing", image: img }));
+    } catch (e) {
+      console.error("submit failed", e);
+    }
   };
 
   const downloadPNG = async () => {

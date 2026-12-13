@@ -25,14 +25,14 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(function DrawingCan
   useImperativeHandle(
     ref,
     () => ({
-      getImage: () => canvasRef.current?.toDataURL("image/jpeg", 0.65) ?? "",
+      getImage: () => canvasRef.current?.toDataURL("image/jpeg", 0.5) ?? "",
       clear: () => {
         const canvas = canvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext("2d")!;
         ctx.fillStyle = PAPER_COLOR;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        onDrawEnd(canvas.toDataURL("image/jpeg", 0.65));
+        onDrawEnd(canvas.toDataURL("image/jpeg", 0.5));
       },
     }),
     [onDrawEnd]
@@ -107,7 +107,7 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(function DrawingCan
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
-    onDrawEnd(canvasRef.current!.toDataURL("image/jpeg", 0.65));
+    onDrawEnd(canvasRef.current!.toDataURL("image/jpeg", 0.5));
   };
 
   return (
