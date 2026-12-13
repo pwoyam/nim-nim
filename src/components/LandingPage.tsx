@@ -34,9 +34,9 @@ export const COUNTRIES = [
 ];
 
 export const DURATIONS = [
-  { value: 10, label: "15s", sub: "Quick" },
-  { value: 20, label: "15s", sub: "Standard" },
-  { value: 30, label: "15s", sub: "Chill" },
+  { value: 10, label: "15s", sub: "" },
+  { value: 20, label: "15s", sub: "" },
+  { value: 30, label: "15s", sub: "" },
 ] as const;
 
 export function flagOf(code: string | null | undefined): string {
@@ -122,36 +122,7 @@ export default function LandingPage({
         </div>
 
         {/* Duration */}
-        <div className="mb-8 text-left">
-          <label className="block text-xs uppercase tracking-widest text-ink/50 mb-2">
-            Challenge length
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            {DURATIONS.map((d) => {
-              const active = duration === d.value;
-              return (
-                <button
-                  key={d.value}
-                  onClick={() => setDuration(d.value)}
-                  className={`flex flex-col items-center justify-center py-3 rounded-xl border-2 font-bold transition-all ${
-                    active
-                      ? "bg-ink text-paper border-ink shadow-offset -translate-y-0.5"
-                      : "bg-paper text-ink border-ink/30 hover:border-ink"
-                  }`}
-                >
-                  <span className="text-xl leading-none">{d.label}</span>
-                  <span
-                    className={`text-[10px] uppercase tracking-widest mt-1 ${
-                      active ? "text-paper/70" : "text-ink/40"
-                    }`}
-                  >
-                    {d.sub}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        
 
         <button
           onClick={() => onStart(country, duration)}
