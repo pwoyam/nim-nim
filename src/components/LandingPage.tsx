@@ -76,7 +76,7 @@ export default function LandingPage({
   onlineCount: number | null;
   invitedRoomId: string | null;
 }) {
-  const [country, setCountry] = useState("US");
+  const [country, setCountry] = useState("IR");
 
   // ── Invited guest flow ──
   if (invitedRoomId) {

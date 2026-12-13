@@ -13,9 +13,9 @@ const ALLOWED_REACTIONS = new Set(["😂", "💀", "🔥", "❤️"]);
 const ALLOWED_DURATIONS = new Set([10, 20, 30]);
 
 function sanitizeCountry(input) {
-  if (typeof input !== "string") return "US";
+  if (typeof input !== "string") return "IR";
   const u = input.toUpperCase();
-  return /^[A-Z]{2}$/.test(u) ? u : "US";
+  return /^[A-Z]{2}$/.test(u) ? u : "IR";
 }
 function sanitizeDuration(_input) {
   // همه‌ی بازی‌ها ۱۵ ثانیه‌اند — برای سازگاری عقب‌رو با URL قدیمی، پارامتر نادیده گرفته می‌شود
