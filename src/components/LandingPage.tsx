@@ -34,9 +34,9 @@ export const COUNTRIES = [
 ];
 
 export const DURATIONS = [
-  { value: 10, label: "10s", sub: "Quick" },
-  { value: 20, label: "20s", sub: "Standard" },
-  { value: 30, label: "30s", sub: "Chill" },
+  { value: 10, label: "15s", sub: "Quick" },
+  { value: 20, label: "15s", sub: "Standard" },
+  { value: 30, label: "15s", sub: "Chill" },
 ] as const;
 
 export function flagOf(code: string | null | undefined): string {
