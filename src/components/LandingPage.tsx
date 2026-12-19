@@ -45,14 +45,7 @@ export function flagOf(code: string | null | undefined): string {
 function PresencePill({ count }: { count: number | null }) {
   if (count === null) {
     return (
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/40 uppercase tracking-[0.15em] pt-20">
-      {/* بنر بالای سایت */}
-      <div dir="rtl" className="fixed top-3 left-1/2 -translate-x-1/2 z-[999] w-[calc(100%-2rem)] max-w-md flex items-center justify-center bg-tomato border-2 border-ink rounded-xl shadow-offset-sm px-4 py-2">
-        <span className="font-display font-bold text-paper text-base md:text-lg text-center tracking-tight">
-          همه دخترا فدای ملیسا
-        </span>
-      </div>
-      <span className="w-2 h-2 rounded-full bg-ink/20" />
+      <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/40 uppercase tracking-[0.15em]"><span className="w-2 h-2 rounded-full bg-ink/20" />
         connecting…
       </div>
     );
@@ -87,8 +80,7 @@ export default function LandingPage({
   // ── Invited guest flow ──
   if (invitedRoomId) {
     return (
-      <div className="min-h-full flex flex-col items-center justify-center p-6">
-        <motion.div
+      <div className="min-h-full flex flex-col items-center justify-center p-6"><motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md text-center"
@@ -151,7 +143,14 @@ export default function LandingPage({
 
   // ── Normal landing ──
   return (
-    <div className="min-h-full flex flex-col items-center justify-center p-6">
+    <div className="min-h-full flex flex-col items-center justify-center p-6 pt-20">
+      {/* بنر بالای سایت */}
+      <div dir="rtl" className="fixed top-3 left-1/2 -translate-x-1/2 z-[999] w-[calc(100%-2rem)] max-w-md flex items-center justify-center bg-tomato border-2 border-ink rounded-xl shadow-offset-sm px-4 py-2">
+        <span className="font-display font-bold text-paper text-base md:text-lg text-center tracking-tight">
+          همه دخترا فدای ملیسا
+        </span>
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
