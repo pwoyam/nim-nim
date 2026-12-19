@@ -45,15 +45,14 @@ export function flagOf(code: string | null | undefined): string {
 function PresencePill({ count }: { count: number | null }) {
   if (count === null) {
     return (
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/40 uppercase tracking-[0.15em]">
+      <div className="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-ink/15 rounded-full text-[10px] font-bold text-ink/40 uppercase tracking-[0.15em] pt-20">
       {/* بنر بالای سایت */}
-      <div dir="rtl" className="w-full max-w-md mb-4 flex items-center justify-center bg-tomato border-2 border-ink rounded-xl shadow-offset-sm px-4 py-2 -rotate-1 z-10">
+      <div dir="rtl" className="fixed top-3 left-1/2 -translate-x-1/2 z-[999] w-[calc(100%-2rem)] max-w-md flex items-center justify-center bg-tomato border-2 border-ink rounded-xl shadow-offset-sm px-4 py-2">
         <span className="font-display font-bold text-paper text-base md:text-lg text-center tracking-tight">
           همه دخترا فدای ملیسا
         </span>
       </div>
-
-        <span className="w-2 h-2 rounded-full bg-ink/20" />
+      <span className="w-2 h-2 rounded-full bg-ink/20" />
         connecting…
       </div>
     );
