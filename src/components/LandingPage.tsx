@@ -143,13 +143,7 @@ export default function LandingPage({
 
   // ── Normal landing ──
   return (
-    <div className="min-h-full flex flex-col items-center justify-center p-6 pt-20">
-      {/* بنر بالای سایت */}
-      <div dir="rtl" className="fixed top-3 left-1/2 -translate-x-1/2 z-[999] w-[calc(100%-2rem)] max-w-md flex items-center justify-center bg-tomato border-2 border-ink rounded-xl shadow-offset-sm px-4 py-2">
-        <span className="font-display font-bold text-paper text-base md:text-lg text-center tracking-tight">
-          همه دخترا فدای ملیسا
-        </span>
-      </div>
+    <div className="min-h-full flex flex-col items-center justify-center p-6">
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
